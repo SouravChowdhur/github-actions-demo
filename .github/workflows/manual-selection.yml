@@ -1,0 +1,74 @@
+
+
+name: Manual Site Model Line Selection
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: 'Select Site'
+        required: true
+        type: choice
+        options:
+          - AP1
+          - AP2
+          - AP3
+          - AP4
+          - AP5
+          - AP6
+          - AP7
+          - AP8
+
+      model:
+        description: 'Select Model'
+        required: true
+        type: choice
+        options:
+          - ML1
+          - ML2
+          - ML3
+          - ML4
+          - ML5
+          - ML6
+
+      line:
+        description: 'Select Line'
+        required: true
+        type: choice
+        options:
+          - '01'
+          - '02'
+          - '03'
+          - '04'
+          - '05'
+          - '06'
+          - '07'
+
+jobs:
+  display-selection:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display Selected Parameters
+        run: |
+          echo "Selected Site: $SITE"
+          echo "Selected Model: $MODEL"
+          echo "Selected Line: $LINE"
+        env:
+          SITE: ${{ inputs.site }}
+          MODEL: ${{ inputs.model }}
+          LINE: ${{ inputs.line }}
+
+      - name: Display Configuration
+        run: |
+          echo "=============================="
+          echo "Workflow Configuration"
+          echo "=============================="
+          echo "Site  = $SITE"
+          echo "Model = $MODEL"
+          echo "Line  = $LINE"
+          echo "=============================="
+        env:
+          SITE: ${{ inputs.site }}
+          MODEL: ${{ inputs.model }}
+          LINE: ${{ inputs.line }}
