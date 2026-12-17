@@ -1,4 +1,4 @@
-name: Manual Site Model Line Selection
+name: Manual Site Multiple Model Line Selection
 
 on:
   workflow_dispatch:
