@@ -1,0 +1,146 @@
+name: Manual Site Model Line Selection
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: 'Select Site'
+        required: true
+        type: choice
+        options:
+          - AP1
+          - AP2
+          - AP3
+          - AP4
+          - AP5
+          - AP6
+          - AP7
+
+      ml1:
+        description: 'Select ML1'
+        type: boolean
+        default: false
+
+      ml2:
+        description: 'Select ML2'
+        type: boolean
+        default: false
+
+      ml3:
+        description: 'Select ML3'
+        type: boolean
+        default: false
+
+      ml4:
+        description: 'Select ML4'
+        type: boolean
+        default: false
+
+      ml5:
+        description: 'Select ML5'
+        type: boolean
+        default: false
+
+      ml6:
+        description: 'Select ML6'
+        type: boolean
+        default: false
+
+      line:
+        description: 'Select Line'
+        required: true
+        type: choice
+        options:
+          - '01'
+          - '02'
+          - '03'
+          - '04'
+          - '05'
+          - '06'
+          - '07'
+
+jobs:
+  display-selection:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate Model Selection
+        env:
+          ML1: ${{ inputs.ml1 }}
+          ML2: ${{ inputs.ml2 }}
+          ML3: ${{ inputs.ml3 }}
+          ML4: ${{ inputs.ml4 }}
+          ML5: ${{ inputs.ml5 }}
+          ML6: ${{ inputs.ml6 }}
+        run: |
+          if [[ "$ML1" != "true" && "$ML2" != "true" && "$ML3" != "true" && "$ML4" != "true" && "$ML5" != "true" && "$ML6" != "true" ]]; then
+            echo "ERROR: Please select at least one model."
+            exit 1
+          fi
+
+      - name: Display Selected Configuration
+        env:
+          SITE: ${{ inputs.site }}
+          LINE: ${{ inputs.line }}
+          ML1: ${{ inputs.ml1 }}
+          ML2: ${{ inputs.ml2 }}
+          ML3: ${{ inputs.ml3 }}
+          ML4: ${{ inputs.ml4 }}
+          ML5: ${{ inputs.ml5 }}
+          ML6: ${{ inputs.ml6 }}
+        run: |
+          echo "========================================"
+          echo "       WORKFLOW CONFIGURATION"
+          echo "========================================"
+          echo "Selected AP: $SITE"
+          echo ""
+          echo "Selected Models:"
+
+          for MODEL in ML1 ML2 ML3 ML4 ML5 ML6
+          do
+            if [[ "${!MODEL}" == "true" ]]; then
+              echo "$MODEL"
+            fi
+          done
+
+          echo ""
+          echo "Selected Line: $LINE"
+          echo "========================================"
+
+      - name: Execute Selected Models
+        env:
+          ML1: ${{ inputs.ml1 }}
+          ML2: ${{ inputs.ml2 }}
+          ML3: ${{ inputs.ml3 }}
+          ML4: ${{ inputs.ml4 }}
+          ML5: ${{ inputs.ml5 }}
+          ML6: ${{ inputs.ml6 }}
+        run: |
+          for MODEL in ML1 ML2 ML3 ML4 ML5 ML6
+          do
+            if [[ "${!MODEL}" == "true" ]]; then
+
+              echo ""
+              echo "========================================"
+              echo "          RUNNING MODEL: $MODEL"
+              echo "========================================"
+
+              echo "1. Executing Dataload and Train"
+              echo "2. Executing Dataload Incremental"
+              echo "3. Execute Inferencing"
+              echo "4. Executing Alert"
+              echo "5. Executing Retrain"
+
+              echo ""
+              echo "          $MODEL COMPLETED"
+              echo "========================================"
+
+            fi
+          done
+
+      - name: Workflow Completed
+        run: |
+          echo ""
+          echo "========================================"
+          echo "          WORKFLOW COMPLETED"
+          echo "========================================"
